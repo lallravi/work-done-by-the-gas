@@ -9,13 +9,12 @@
             --gas-red: #e74c3c;
             --atm-blue: #3498db;
             --work-gold: #f1c40f;
-            --text-dark: #2c3e50;
+            --therm-mercury: #c0392b;
         }
 
         body {
-            font-family: 'Times New Roman', Times, serif; /* Academic feel */
-            background-color: #f8f9fa;
-            color: var(--text-dark);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f7f6;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -24,110 +23,100 @@
 
         .container {
             background: white;
-            padding: 40px;
-            border-radius: 15px;
+            padding: 30px;
+            border-radius: 20px;
             box-shadow: 0 10px 40px rgba(0,0,0,0.1);
             max-width: 1100px;
             width: 100%;
         }
 
-        header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
-        h1 { font-family: 'Arial', sans-serif; margin: 0; color: #2c3e50; }
+        .layout { display: flex; justify-content: space-around; gap: 30px; margin-top: 20px; }
 
-        .layout { display: flex; justify-content: space-around; gap: 40px; align-items: flex-start; }
+        .explanation-panel { flex: 1; display: flex; flex-direction: column; gap: 15px; }
 
-        .math-text { font-style: italic; font-family: 'Times New Roman', serif; }
-        .bold-math { font-weight: bold; font-family: 'Arial', sans-serif; }
-
-        .explanation-card {
-            flex: 1;
+        .card {
             background: #fff;
-            padding: 20px;
+            padding: 15px;
             border-radius: 10px;
-            border-left: 6px solid var(--atm-blue);
-            box-shadow: 2px 2px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--atm-blue);
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.05);
         }
 
-        .highlight-yellow {
+        .reason-box {
             background: #fff9c4;
             padding: 15px;
             border: 1px dashed #fbc02d;
             border-radius: 8px;
-            margin-top: 20px;
-            font-family: 'Arial', sans-serif;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
+            line-height: 1.4;
         }
 
-        .main-formula-box {
+        .formula-main {
             text-align: center;
-            margin-top: 40px;
-            padding: 20px;
+            margin-top: 30px;
+            padding: 15px;
             border: 4px solid var(--work-gold);
+            font-size: 2.2rem;
+            font-weight: bold;
             display: block;
             margin-left: auto;
             margin-right: auto;
             width: fit-content;
-            background: white;
         }
 
-        .formula-text { font-size: 2.2rem; font-weight: bold; }
-
+        .controls { margin-top: 20px; text-align: center; }
+        
         .btn-heat {
-            background: linear-gradient(to bottom, #ff5f6d, #ffc371);
-            border: none;
-            padding: 15px 40px;
+            background: linear-gradient(to bottom, #e67e22, #d35400);
             color: white;
+            border: none;
+            padding: 15px 35px;
             font-weight: bold;
-            font-size: 1.1rem;
             border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 5px 15px rgba(255, 95, 109, 0.4);
-            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(211, 84, 0, 0.3);
         }
 
-        canvas { border-radius: 10px; background: white; border: 1px solid #ddd; }
+        canvas { border-radius: 10px; border: 1px solid #ddd; background: #fff; }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>Physics Sim by Ravi Lall</h1>
-        <p style="font-size: 1.2rem;">Thermodynamics: Work Done by a Gas</p>
-    </header>
+    <h1 style="margin-bottom:0;">Physics Sim by Ravi Lall</h1>
+    <h3 style="color:#7f8c8d; font-weight: 300; margin-top:5px;">Molecular Kinetic Theory & Work</h3>
 
     <div class="container">
         <div class="layout">
             <div style="text-align: center;">
-                <canvas id="simCanvas" width="400" height="420"></canvas>
-                <br>
-                <button class="btn-heat" id="heatBtn">HOLD TO ADD HEAT (Q)</button>
-                <p style="font-size: 0.8rem; color: #7f8c8d;">The piston is movable, allowing volume to change.</p>
+                <canvas id="simCanvas" width="420" height="420"></canvas>
+                <div class="controls">
+                    <button class="btn-heat" id="heatBtn">HOLD TO SUPPLY HEAT (Q)</button>
+                    <button onclick="location.reload()" style="margin-left:10px; cursor:pointer;">Reset</button>
+                </div>
             </div>
 
-            <div class="explanation-card">
-                <p class="bold-math" style="font-size: 1.3rem; color: #2980b9;">
-                    Work done, W = P × A × Δd
-                </p>
-                <hr>
-                <p>• <span class="math-text">P</span> = Constant (Isobaric process)</p>
-                <p>• <span class="math-text">PV = nRT</span> (Ideal Gas Law)</p>
-                <p>• <span class="math-text">T</span> increases, why?</p>
-                
-                <div class="highlight-yellow">
-                    <strong>Pressure Balance:</strong><br>
-                    The internal pressure (<span class="math-text">P<sub>gas</sub></span>) is always balanced by the atmospheric pressure (<span class="math-text">P<sub>atm</sub></span>). When heat is added, the gas expands to keep <span class="math-text">P</span> constant.
+            <div class="explanation-panel">
+                <div class="card">
+                    <strong style="font-size:1.2rem; color:var(--atm-blue);">Work done, W = P × A × Δd</strong>
+                    <p style="margin:5px 0;">• P = Constant (Isobaric)</p>
+                    <p style="margin:5px 0;">• PV = nRT</p>
                 </div>
 
-                <div style="margin-top: 20px;">
-                    <p>As energy (heat) is supplied, the internal kinetic energy increases, causing the gas to expand and push the piston.</p>
+                <div class="reason-box">
+                    <strong>Why does T increase?</strong><br>
+                    Temperature is the <em>average kinetic energy</em> of the molecules. 
+                    Adding Heat (Q) makes the molecules move faster. 
+                    Faster molecules = Higher Temperature.
+                </div>
+
+                <div class="card" style="border-left-color: var(--gas-red);">
+                    <strong>Internal Energy (ΔU)</strong><br>
+                    Since ΔU depends on Temperature, the heat energy that isn't used for Work is stored as the kinetic energy of the gas particles.
                 </div>
             </div>
         </div>
 
-        <div class="main-formula-box">
-            <div style="font-family: Arial; font-size: 0.9rem; color: #e6b0aa; letter-spacing: 2px; margin-bottom: 10px;">FIRST LAW OF THERMODYNAMICS</div>
-            <div class="formula-text">Q = ΔU + W</div>
-        </div>
+        <div class="formula-main">Q = ΔU + W</div>
     </div>
 
     <script>
@@ -135,96 +124,103 @@
         const ctx = canvas.getContext('2d');
         let pistonY = 300;
         let isHeating = false;
+        let particles = [];
+
+        // Setup particles
+        for(let i=0; i<25; i++) {
+            particles.push({
+                x: 120 + Math.random()*140,
+                y: 310 + Math.random()*50,
+                vx: (Math.random()-0.5)*2,
+                vy: (Math.random()-0.5)*2
+            });
+        }
 
         const heatBtn = document.getElementById('heatBtn');
         heatBtn.onmousedown = () => isHeating = true;
         heatBtn.onmouseup = () => isHeating = false;
 
-        function drawArrow(x, y, length, color, label, direction) {
-            ctx.strokeStyle = color;
-            ctx.fillStyle = color;
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.moveTo(x, y);
-            ctx.lineTo(x, y + (direction === 'up' ? -length : length));
-            ctx.stroke();
-            
-            // Head
-            ctx.beginPath();
-            let tipY = y + (direction === 'up' ? -length : length);
-            ctx.moveTo(x - 6, tipY + (direction === 'up' ? 6 : -6));
-            ctx.lineTo(x, tipY);
-            ctx.lineTo(x + 6, tipY + (direction === 'up' ? 6 : -6));
-            ctx.fill();
-
-            ctx.font = "italic 14px Times New Roman";
-            ctx.fillText(label, x + 10, tipY + (direction === 'up' ? 15 : -5));
-        }
-
         function render() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
             // Cylinder
-            ctx.strokeStyle = "#2c3e50";
+            ctx.strokeStyle = "#34495e";
             ctx.lineWidth = 4;
-            ctx.strokeRect(100, 60, 180, 320);
+            ctx.strokeRect(110, 60, 160, 320);
 
-            // Gas Fill
-            let heatFactor = (300 - pistonY) / 220;
-            ctx.fillStyle = `rgba(231, 76, 60, ${0.1 + heatFactor * 0.6})`;
-            ctx.fillRect(102, pistonY, 176, 378 - pistonY);
+            // Dynamic Gas Color
+            let heatScale = (300 - pistonY) / 220;
+            ctx.fillStyle = `rgba(231, 76, 60, ${0.1 + heatScale * 0.6})`;
+            ctx.fillRect(112, pistonY, 156, 378 - pistonY);
 
             // Piston
             ctx.fillStyle = "#bdc3c7";
-            ctx.fillRect(100, pistonY - 20, 180, 20);
-            ctx.strokeStyle = "#7f8c8d";
-            ctx.strokeRect(100, pistonY - 20, 180, 20);
+            ctx.fillRect(110, pistonY - 20, 160, 20);
 
-            // Pressure Balance Arrows
-            drawArrow(150, pistonY - 60, 40, '#3498db', 'P atm', 'down');
-            drawArrow(230, pistonY + 40, 40, '#e74c3c', 'P gas', 'up');
+            // Thermometer Drawing
+            ctx.strokeStyle = "#333";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(60, 100, 20, 200); // Tube
+            ctx.beginPath(); // Bulb
+            ctx.arc(70, 310, 15, 0, Math.PI*2);
+            ctx.stroke();
+            ctx.fillStyle = "#fff"; ctx.fill();
+            
+            // Mercury rising
+            ctx.fillStyle = var(--therm-mercury);
+            let thermHeight = 20 + (heatScale * 170);
+            ctx.fillRect(63, 300 - thermHeight, 14, thermHeight);
+            ctx.beginPath();
+            ctx.arc(70, 310, 13, 0, Math.PI*2);
+            ctx.fill();
+            ctx.fillStyle = "#333";
+            ctx.font = "bold 12px Arial";
+            ctx.fillText("TEMP (T)", 45, 90);
 
-            // Displacement Indicator
+            // Force Arrows
+            ctx.lineWidth = 2;
+            // Atm Pressure
+            ctx.strokeStyle = "#3498db"; ctx.beginPath(); ctx.moveTo(190, pistonY-60); ctx.lineTo(190, pistonY-25); ctx.stroke();
+            ctx.fillStyle="#3498db"; ctx.beginPath(); ctx.moveTo(185, pistonY-30); ctx.lineTo(190, pistonY-20); ctx.lineTo(195, pistonY-30); ctx.fill();
+            // Gas Pressure
+            ctx.strokeStyle = "#e74c3c"; ctx.beginPath(); ctx.moveTo(190, pistonY+40); ctx.lineTo(190, pistonY+5); ctx.stroke();
+            ctx.fillStyle="#e74c3c"; ctx.beginPath(); ctx.moveTo(185, pistonY+10); ctx.lineTo(190, pistonY); ctx.lineTo(195, pistonY+10); ctx.fill();
+
+            // Particles Animation
+            particles.forEach(p => {
+                ctx.fillStyle = isHeating ? "#e74c3c" : "#3498db";
+                ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI*2); ctx.fill();
+                
+                let speedBoost = 1 + (heatScale * 5);
+                p.x += p.vx * speedBoost;
+                p.y += p.vy * speedBoost;
+
+                if(p.x < 118 || p.x > 262) p.vx *= -1;
+                if(p.y < pistonY + 5 || p.y > 372) p.vy *= -1;
+            });
+
+            // Δd
             if(pistonY < 300) {
-                ctx.setLineDash([5, 5]);
-                ctx.strokeStyle = "#95a5a6";
-                ctx.beginPath();
-                ctx.moveTo(310, 300);
-                ctx.lineTo(310, pistonY);
-                ctx.stroke();
-                ctx.setLineDash([]);
-                ctx.fillStyle = "#2c3e50";
-                ctx.font = "italic 16px Times New Roman";
-                ctx.fillText("Δd", 320, (300 + pistonY)/2);
+                ctx.setLineDash([5, 5]); ctx.strokeStyle = "#999";
+                ctx.beginPath(); ctx.moveTo(290, 300); ctx.lineTo(290, pistonY); ctx.stroke();
+                ctx.setLineDash([]); ctx.fillStyle = "#333"; ctx.fillText("Δd", 300, (300+pistonY)/2);
             }
 
             // Labels
-            ctx.fillStyle = "#2c3e50";
-            ctx.font = "italic 18px Times New Roman";
+            ctx.font = "italic 16px Times New Roman";
             ctx.fillText("Area A", 165, pistonY - 5);
-            ctx.fillText("Pressure P", 150, 360);
-            
-            ctx.fillStyle = "#c0392b";
-            ctx.font = "bold 22px Arial";
-            ctx.fillText("ΔU", 175, (pistonY + 380)/2);
+            ctx.fillText("Pressure P", 155, 360);
+            ctx.fillStyle = "#c0392b"; ctx.font = "bold 20px Arial"; ctx.fillText("ΔU", 175, (pistonY+380)/2);
 
-            // Heat addition
-            if(isHeating && pistonY > 80) {
-                pistonY -= 1;
-                ctx.font = "40px Arial";
-                ctx.fillText("🔥", 175, 415);
+            if(isHeating && pistonY > 70) {
+                pistonY -= 0.6;
+                ctx.font = "35px Arial"; ctx.fillText("🔥", 175, 415);
             }
-
-            ctx.fillStyle = "#e67e22";
-            ctx.font = "bold 24px Arial";
-            ctx.fillText("Q", 220, 410);
-
-            ctx.fillStyle = "#f1c40f";
-            ctx.fillText("W", 310, pistonY - 30);
+            ctx.fillStyle = "#e67e22"; ctx.font = "bold 22px Arial"; ctx.fillText("Q", 215, 410);
+            ctx.fillStyle = "#f1c40f"; ctx.fillText("W", 290, pistonY - 30);
 
             requestAnimationFrame(render);
         }
-
         render();
     </script>
 </body>
